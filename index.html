@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Église Saint-Gilles | Bruxelles - Une Communauté de Foi et d'Espérance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Header - Hero Section */
+        header {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #4a7c2c;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #6b9d47;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #4a7c2c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #6b9d47;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #4a7c2c;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: #ffd700;
+            margin: 1rem auto;
+        }
+
+        /* Community Section */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .community-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .community-card i {
+            font-size: 3rem;
+            color: #4a7c2c;
+            margin-bottom: 1rem;
+        }
+
+        .community-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Horaires Section */
+        .horaires-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .horaire-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .horaire-card:hover {
+            border-color: #4a7c2c;
+        }
+
+        .horaire-card h3 {
+            color: #4a7c2c;
+            margin-bottom: 1rem;
+        }
+
+        .time {
+            font-size: 1.5rem;
+            color: #4a7c2c;
+            font-weight: 600;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* Histoire Section */
+        .histoire-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: #ffd700;
+            padding: 0.2rem 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #4a7c2c;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item a {
+            color: #4a7c2c;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #6b9d47;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="eglise-saint-gilles.jpg" alt="Église Saint-Gilles de Bruxelles" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>✟ Église Saint-Gilles</h1>
+            <p>Rejoignez notre communauté vibrante au cœur de Bruxelles, où la foi unit les cœurs dans un esprit de partage et d'espérance.</p>
+            <a href="#horaires" class="cta-button">Participer à une Messe</a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#communaute">Communauté</a></li>
+            <li><a href="#horaires">Horaires</a></li>
+            <li><a href="#histoire">Histoire</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="accueil">
+            <h2>Bienvenue dans Notre Famille Spirituelle</h2>
+            <p>L'église Saint-Gilles est plus qu'un lieu de culte : c'est un foyer où chaque membre de notre communauté trouve sa place. Située au Parvis de Saint-Gilles, Bruxelles, nous ouvrons nos portes à tous ceux qui cherchent la paix, la connexion et l'inspiration divine. Ensemble, nous prions, nous rions, nous soutenons et nous grandissons dans la foi.</p>
+            <p>Que vous soyez un fidèle de longue date ou un visiteur curieux, rejoignez-nous pour des célébrations joyeuses et des événements qui renforcent nos liens fraternels.</p>
+        </section>
+
+        <section id="communaute">
+            <h2>Notre Communauté Vivante</h2>
+            <p>À Saint-Gilles, la communauté est au cœur de tout. Découvrez comment nous nous engageons ensemble pour le bien commun, à travers des initiatives solidaires, des groupes de prière et des moments de partage.</p>
+            <div class="community-grid">
+                <div class="community-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Services aux Besoins</h3>
+                    <p>Aidez vos voisins en participant à nos actions caritatives locales, inspirées par l'amour du Christ.</p>
+                </div>
+                <div class="community-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Groupes de Partage</h3>
+                    <p>Rejoignez nos cercles de discussion pour approfondir votre foi en compagnie d'amis bienveillants.</p>
+                </div>
+                <div class="community-card">
+                    <i class="fas fa-child-reaching"></i>
+                    <h3>Jeunesse et Familles</h3>
+                    <p>Des activités adaptées pour les enfants et les familles, favorisant la transmission de valeurs éternelles.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="horaires">
+            <h2>Horaires des Messes</h2>
+            <p>Nous vous invitons à célébrer l'Eucharistie avec nous. Tous sont les bienvenus pour partager ce moment de grâce communautaire.</p>
+            <div class="horaires-grid">
+                <div class="horaire-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Samedi</h3>
+                    <span class="time">18h30</span>
+                    <p>Messe anticipée du dimanche</p>
+                </div>
+                <div class="horaire-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Dimanche</h3>
+                    <span class="time">9h30</span>
+                    <span class="time">11h30</span>
+                    <span class="time">18h30</span>
+                    <p>Célébrations en français</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="histoire">
+            <h2>Notre Héritage Partagé</h2>
+            <div class="histoire-content">
+                <p>L'histoire de notre paroisse remonte à <span class="highlight">1216</span>, lorsque Henri Ier, duc de Brabant, fit du hameau d'Obbrussel une paroisse et autorisa la construction d'une église consacrée à Saint Gilles l'Ermite.</p>
+                <p>L'église actuelle, construite entre <span class="highlight">1868 et 1878</span>, fut conçue par l'urbaniste Victor Besme. Elle remplaça l'édifice précédent devenu trop petit pour accueillir la population croissante de Saint-Gilles.</p>
+                <p>De style éclectique, notre église présente un plan basilical avec un clocher-porche, trois nefs, un transept et un chœur orné de magnifiques vitraux réalisés en 1879 grâce à la générosité de la famille Berckmans.</p>
+                <p>Aujourd'hui, cet édifice solennellement consacré continue d'unir les générations dans un témoignage vivant du patrimoine religieux bruxellois.</p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Rejoignez-Nous</h2>
+            <p>Contactez-nous pour en savoir plus sur nos activités ou pour partager vos idées au sein de la communauté.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Adresse</h3>
+                    <p>Parvis de Saint-Gilles, 1060 Saint-Gilles, Bruxelles</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p><a href="mailto:upsaintgilles@gmail.com">upsaintgilles@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:0479183791">0479 18 37 91</a></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-subway"></i>
+                    <h3>Accès</h3>
+                    <p>Station de prémétro Parvis de Saint-Gilles</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>Église Saint-Gilles</strong> | Une Communauté de l'Unité Pastorale Saint-Gilles - Doyenné Bruxelles-Sud</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2025 Église Saint-Gilles. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
